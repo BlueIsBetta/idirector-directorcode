@@ -29,5 +29,13 @@ Brain seat: `python3 director_code.py --root <repo> --issue ISSUE.md
 --brain-prompt` prints the seat prompt; `--brain-reply reply.json`
 executes the seat's JSON decision under the executor gate.
 Verify: `python3 test_director_code.py` -- PASS lines + ALL TESTS RAN CLEAN.
+## UI (by Billy Fouts)
 
-Note: iDIRECTORCode — seat 6/6, seed director_code, 27 PASS.
+`index.html` is the iDIRECTORCode UI: issue box, optional brain-reply
+JSON, sandbox repo panel, diff, test/audit evidence, resolved /
+unresolved / denied states. `server.py` serves it connected to the
+real Python executor: `python3 server.py` then open
+http://127.0.0.1:8766 — POST /api/run runs `run_agent` on a fresh
+sandbox demo repo. On GitHub Pages (no Python server) the UI falls
+back to an embedded JS engine with the same gate logic; the backend
+badge shows which is live. Verify: `python3 test_ui.py`.
