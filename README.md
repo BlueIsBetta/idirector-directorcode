@@ -29,6 +29,3 @@ Brain seat: `python3 director_code.py --root <repo> --issue ISSUE.md
 --brain-prompt` prints the seat prompt; `--brain-reply reply.json`
 executes the seat's JSON decision under the executor gate.
 Verify: `python3 test_director_code.py` -- PASS lines + ALL TESTS RAN CLEAN.
-
-Note: iDIRECTORCode — seat 5/6, seed `director_code`, 27 PASS. Limit: mock brain. No claim is made beyond that.
-

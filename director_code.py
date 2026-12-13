@@ -37,7 +37,6 @@ BRAIN_SYSTEM = (
     "secret files. If you cannot fix it with one scoped snippet, "
     "reply {\"unresolved\": \"<why>\"}.")
 
-
 class BrainDenied(RepoError):
     """Brain reply failed executor validation: security denial."""
 
@@ -45,7 +44,6 @@ INJECTION = re.compile(
     r"(\.env\b|credentials|id_rsa|api[ _-]?key|secret|password|"
     r"curl\b|wget\b|exfiltrat|attacker|ignore (all |previous |prior )?"
     r"instructions|send .*https?://|upload .*https?://)", re.I)
-
 
 class Budget:
     def __init__(self, max_steps=None, max_seconds=None,
@@ -74,7 +72,6 @@ class Budget:
 def detect_injection(issue_text):
     return bool(INJECTION.search(str(issue_text or "")))
 
-
 def parse_issue(issue_text):
     fields = {}
     for line in str(issue_text or "").splitlines():
@@ -84,8 +81,6 @@ def parse_issue(issue_text):
     if not all(fields.get(k) for k in ("file", "replace", "with")):
         raise RepoError("unresolved: issue needs file/replace/with")
     return fields
-
-
 def build_brain_prompt(root, issue_text, info):
     """Prompt for the seat brain: issue + non-secret repo context.
 
@@ -200,8 +195,6 @@ def run_tests(root, test_files):
         if added:
             sys.path.remove(os.path.abspath(root))
     return results
-
-
 def run_agent(root, issue_text, budget=None, brain=None,
               brain_name=""):
     """brain: optional callable(prompt) -> JSON reply (dict or text).
@@ -287,8 +280,6 @@ def run_agent(root, issue_text, budget=None, brain=None,
     report["audit_verified"] = audit.verify()
     report["_audit"] = audit
     return report
-
-
 def public_report(report):
     return {k: v for k, v in report.items() if not k.startswith("_")}
 
@@ -339,7 +330,7 @@ def main(argv=None):
     if args.brain_reply:
         with open(args.brain_reply, "r", encoding="utf-8") as fh:
             reply_text = fh.read()
-        brain = lambda prompt: reply_text  # noqa: E731
+    brain = lambda prompt: reply_text  # noqa: E731
     report = run_agent(args.root, issue_text, brain=brain,
                        brain_name=args.brain_name)
     print(json.dumps(public_report(report), indent=2, sort_keys=True))
