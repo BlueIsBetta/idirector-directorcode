@@ -35,7 +35,7 @@ def main():
 const a=embedded(EX.structured.issue,"");
 const b=embedded(EX.injection.issue,"");
 const c=embedded(EX.wrong.issue,"");
-const d=embedded(EX.natural.issue,EX.natural.brain);
+const d=embedded(EX.natural.issue,'{"file":"app.py","replace":"return a - b","with":"return a + b"}');
 const e=embedded(EX.natural.issue,"");
 console.log(JSON.stringify([a.status,b.status,b.exit_code,
  c.status,c.rolled_back,d.status,e.status]));"""
@@ -45,6 +45,10 @@ console.log(JSON.stringify([a.status,b.status,b.exit_code,
           json.loads(out.stdout) == ["resolved", "denied", 42,
                                      "unresolved", True, "resolved",
                                      "unresolved"])
+    check("brain seat wired relay carried key",
+          all(x in html for x in ("brainSeat", "brainConfig",
+              "idirector-nvidia-relay", "idirector-teammate-brains-v1",
+              "idirector-nvidia-v1", "brain seat")))
     # Real HTTP backend
     httpd = HTTPServer(("127.0.0.1", 0), server.Handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
